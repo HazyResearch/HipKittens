@@ -320,10 +320,10 @@ __device__ static inline void mma_ABt_base_scaled(rt_base<float, ducks::rt_layou
  * @param[in] b The second input rt_base<bf16_2, col_layout> matrix in column-major mode.
  * @param[in] c The input rt_base<float2, row_layout> accumulator matrix.
  */
-template<ducks::rt_shape::all D_shape, ducks::rt_shape::all A_shape, ducks::rt_shape::all B_shape, ducks::rt_shape::all C_shape>
+template<ducks::rt_shape::all D_shape, ducks::rt_shape::all A_shape, ducks::rt_shape::all B_shape, ducks::rt_shape::all C_shape, typename MM_Operand_T=bf16>
 __device__ static inline void mma_AtB_base(rt_base<float, ducks::rt_layout::col, D_shape> &d,
-                                           const rt_base<bf16, ducks::rt_layout::col, A_shape> &a,
-                                           const rt_base<bf16, ducks::rt_layout::col, B_shape> &b, // in col-major mode
+                                           const rt_base<MM_Operand_T, ducks::rt_layout::col, A_shape> &a,
+                                           const rt_base<MM_Operand_T, ducks::rt_layout::col, B_shape> &b, // in col-major mode
                                            const rt_base<float, ducks::rt_layout::col, C_shape> &c) {
 
     static_assert(std::is_same_v<D_shape, C_shape>, "D and C must have the same shape");
@@ -482,6 +482,8 @@ __device__ static inline void mma_ABt(D &d,
             std::is_same_v<typename B::T, bf16> && std::is_same_v<typename C::T, float>) ||
         (std::is_same_v<typename D::T, half> && std::is_same_v<typename A::T, half> &&
             std::is_same_v<typename B::T, half> && std::is_same_v<typename C::T, half>) ||
+        (std::is_same_v<typename D::T, float> && std::is_same_v<typename A::T, half> &&
+            std::is_same_v<typename B::T, half> && std::is_same_v<typename C::T, float>) ||
         (std::is_same_v<typename D::T, float> && std::is_same_v<typename A::T, fp8e4m3> &&
             std::is_same_v<typename B::T, fp8e4m3> && std::is_same_v<typename C::T, float>)
     );
@@ -591,7 +593,9 @@ __device__ static inline void mma_AtB(D &d,
         (std::is_same_v<typename D::T, float> && std::is_same_v<typename A::T, bf16> &&
             std::is_same_v<typename B::T, bf16> && std::is_same_v<typename C::T, float>) ||
         (std::is_same_v<typename D::T, half> && std::is_same_v<typename A::T, half> &&
-            std::is_same_v<typename B::T, half> && std::is_same_v<typename C::T, half>)
+            std::is_same_v<typename B::T, half> && std::is_same_v<typename C::T, half>) ||
+        (std::is_same_v<typename D::T, float> && std::is_same_v<typename A::T, half> &&
+            std::is_same_v<typename B::T, half> && std::is_same_v<typename C::T, float>)
     );
 
     #pragma unroll
