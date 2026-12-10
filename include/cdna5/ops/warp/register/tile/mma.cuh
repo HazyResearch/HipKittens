@@ -744,4 +744,26 @@ __device__ static inline void mma_AtBt(D &d,
         }
     }
 }
+
+/**
+ * @brief Block-scaled (MX) WMMA on one 16x128 fp8 / bf8 fragment pair (gfx1250 v_wmma_scale_f32_16x16x128_f8f6f4):
+ *        d = (a scaled) * (b scaled)^T + c.
+ *
+ * FMT_A / FMT_B: 0 = e4m3, 1 = e5m2. scale_a / scale_b: 32-bit words of four e8m0 scales (one per 32 K) for the
+ * lane's row; SEL_A / SEL_B pick the lane half holding them. REUSE_A / REUSE_B: operand reuse hint, valid only when the
+ * previous WMMA read the same A (B) registers.
+ */
+template<int FMT_A, int FMT_B, int SEL_A, int SEL_B, bool REUSE_A, bool REUSE_B>
+__device__ __forceinline__ void mma_ABt_base_mx(rt_base<float, ducks::rt_layout::col, ducks::rt_shape::rt_16x16> &d,
+                                                const rt_base<fp8e4m3, ducks::rt_layout::row, ducks::rt_shape::rt_16x128> &a,
+                                                const rt_base<fp8e4m3, ducks::rt_layout::row, ducks::rt_shape::rt_16x128> &b,
+                                                const rt_base<float, ducks::rt_layout::col, ducks::rt_shape::rt_16x16> &c,
+                                                int scale_a, int scale_b) {
+    typedef int v16i __attribute__((ext_vector_type(16)));
+    typedef float v8f __attribute__((ext_vector_type(8)));
+    *reinterpret_cast<v8f *>(d.data) = __builtin_amdgcn_wmma_scale_f32_16x16x128_f8f6f4(
+        FMT_A, *reinterpret_cast<const v16i *>(a.data), FMT_B, *reinterpret_cast<const v16i *>(b.data), 0,
+        *reinterpret_cast<const v8f *>(c.data), SEL_A, 0, scale_a, SEL_B, 0, scale_b, REUSE_A, REUSE_B);
+}
+
 }
