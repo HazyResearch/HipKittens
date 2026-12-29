@@ -101,14 +101,14 @@ void micro_tk(const micro_globals g) {
         __builtin_amdgcn_s_barrier();
     }
 
-    asm volatile("s_waitcnt vmcnt(4)");
+    asm volatile("s_waitcnt vmcnt(3)");
     __builtin_amdgcn_s_barrier();
 
     G::load(Bs[toc][0], g.b, {0, 0, col*2, 1}, swizzled_offsets_B);
     G::load(As[toc][0], g.a, {0, 0, row*2, 1}, swizzled_offsets_A);
     G::load(Bs[toc][1], g.b, {0, 0, col*2 + 1, 1}, swizzled_offsets_B);
 
-    asm volatile("s_waitcnt vmcnt(6)");
+    asm volatile("s_waitcnt vmcnt(5)");
     __builtin_amdgcn_s_barrier();
 
     #pragma unroll
@@ -153,7 +153,7 @@ void micro_tk(const micro_globals g) {
         __builtin_amdgcn_sched_barrier(0);
 
         G::load(Bs[tic][1], g.b, {0, 0, col*2 + 1, tile + 2}, swizzled_offsets_B);
-        asm volatile("s_waitcnt vmcnt(6)");
+        asm volatile("s_waitcnt vmcnt(5)");
         __builtin_amdgcn_s_barrier();
 
         __builtin_amdgcn_s_setprio(1);
@@ -190,7 +190,7 @@ void micro_tk(const micro_globals g) {
 
         st_subtile_a = subtile_inplace<HALF_REG_BLOCK_M, K_STEP>(As[tic][1], {warp_row, 0});
         load(A_tile, st_subtile_a);
-        asm volatile("s_waitcnt vmcnt(4)");
+        asm volatile("s_waitcnt vmcnt(3)");
         __builtin_amdgcn_s_barrier();
 
         asm volatile("s_waitcnt lgkmcnt(0)");
@@ -207,7 +207,7 @@ void micro_tk(const micro_globals g) {
         load(B_tile_0, st_subtile_b);
         auto st_subtile_a = subtile_inplace<HALF_REG_BLOCK_M, K_STEP>(As[tic][0], {warp_row, 0});
         load(A_tile, st_subtile_a);
-        asm volatile("s_waitcnt vmcnt(2)");
+        asm volatile("s_waitcnt vmcnt(1)");
         __builtin_amdgcn_s_barrier();
 
         asm volatile("s_waitcnt lgkmcnt(0)");
