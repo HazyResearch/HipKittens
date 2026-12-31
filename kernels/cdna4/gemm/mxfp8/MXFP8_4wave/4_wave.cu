@@ -161,9 +161,11 @@ void mxfp8_gemm_4wave_kernel(
 
     #pragma unroll 1
     for (int k = 0; k < k_iters - 2; k++, curr ^= 1, next ^= 1) {
+        __builtin_amdgcn_sched_barrier(0);
         asm volatile("s_waitcnt vmcnt(4)");
         asm volatile("s_waitcnt lgkmcnt(0)");
         __builtin_amdgcn_s_barrier();
+        __builtin_amdgcn_sched_barrier(0);
 
         fp8e8m0_4 sa_h0 = (fp8e8m0_4)scale_A_iter[k * M + block_m + a_row_h0 + lid];
         fp8e8m0_4 sb_h0 = (fp8e8m0_4)scale_B_iter[k * N + block_n + b_row_h0 + lid];
@@ -180,25 +182,23 @@ void mxfp8_gemm_4wave_kernel(
 
         auto a_subtile_1 = kittens::subtile_inplace<REG_M, BLOCK_K>(As[curr][1], {warp_m, 0});
         load(a[1], a_subtile_1);
-        G::load(Bs[curr][1], B, {0, 0, block_col * 2 + 1, k + 2});
-        asm volatile("s_waitcnt lgkmcnt(0)");
-        G::load(As[curr][1], A, {0, 0, block_row * 2 + 1, k + 2});
 
         mma_ABt_scaled_16(cB, a[0], b[1], &sa_h0, &sb_h1);
 
         __builtin_amdgcn_sched_barrier(0);
         asm volatile("s_waitcnt vmcnt(4)");
-        __builtin_amdgcn_s_barrier();
-        __builtin_amdgcn_sched_barrier(0);
         asm volatile("s_waitcnt lgkmcnt(0)");
+        __builtin_amdgcn_s_barrier();
         __builtin_amdgcn_sched_barrier(0);
 
         auto a_subtile_0_next = kittens::subtile_inplace<REG_M, BLOCK_K>(As[next][0], {warp_m, 0});
+        G::load(Bs[curr][1], B, {0, 0, block_col * 2 + 1, k + 2});
         load(a[0], a_subtile_0_next);
 
         mma_ABt_scaled_16(cC, a[1], b[0], &sa_h1, &sb_h0);
 
         auto b_subtile_0_next = kittens::subtile_inplace<REG_N, BLOCK_K>(Bs[next][0], {warp_n, 0});
+        G::load(As[curr][1], A, {0, 0, block_row * 2 + 1, k + 2});
         load(b[0], b_subtile_0_next);
 
         mma_ABt_scaled_16(cD, a[1], b[1], &sa_h1, &sb_h1);
