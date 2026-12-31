@@ -31,7 +31,7 @@ __device__ static inline void load(SV &dst, const GL &src, const COORD &idx) {
     constexpr int elem_per_warp = bytes_per_warp / sizeof(T);
     constexpr int num_warps = N_THREADS / kittens::WARP_THREADS;
     const int laneid = kittens::laneid();
-    const int warpid = kittens::warpid() % num_warps;
+    const int warpid = __builtin_amdgcn_readfirstlane(kittens::warpid() % num_warps);
 
     U *src_ptr = (U*)&src[(idx.template unit_coord<-1, 3>())];
     i32x4 srsrc = make_srsrc(src_ptr, SV::length * sizeof(T));
@@ -109,7 +109,7 @@ __device__ static inline void store(const GL &dst, const SV &src, const COORD &i
     constexpr int elem_per_warp = bytes_per_warp / sizeof(T);
     constexpr int num_warps = N_THREADS / kittens::WARP_THREADS;
     const int laneid = kittens::laneid();
-    const int warpid = kittens::warpid() % num_warps;
+    const int warpid = __builtin_amdgcn_readfirstlane(kittens::warpid() % num_warps);
 
     U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];
     const T* lds_base = &src.data[0];
