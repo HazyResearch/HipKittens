@@ -522,6 +522,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
         mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
         mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
         mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+        asm volatile("s_waitcnt lgkmcnt(6)");
         mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
         load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
         load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -779,6 +780,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
         mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
         mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
         mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+        asm volatile("s_waitcnt lgkmcnt(6)");
         mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
         load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
         load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -1035,6 +1037,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
         mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
         mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
         mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+        asm volatile("s_waitcnt lgkmcnt(6)");
         mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
         load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
         load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -1305,6 +1308,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
         mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
         mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
         mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+        asm volatile("s_waitcnt lgkmcnt(6)");
         mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
         load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
         load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -1823,6 +1827,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
         mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
         mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
         mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+        asm volatile("s_waitcnt lgkmcnt(6)");
         mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
         load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
         load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -2079,6 +2084,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
         mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
         mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
         mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+        asm volatile("s_waitcnt lgkmcnt(6)");
         mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
         load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
         load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -2344,6 +2350,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
       mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
       mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
       mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+      asm volatile("s_waitcnt lgkmcnt(6)");
       mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
       load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
       load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -2605,6 +2612,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
       mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
       mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
       mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+      asm volatile("s_waitcnt lgkmcnt(6)");
       mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
       load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
       load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -2861,6 +2869,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
       mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
       mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
       mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+      asm volatile("s_waitcnt lgkmcnt(6)");
       mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
       load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
       load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -3117,6 +3126,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
       mma_ABt<0, 1, 1>(P_ij, Q_i, K_j, P_ij);
       mul<1, 0, 2>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
       mul<1, 0, 3>(dQ_i_T, dQ_i_T, dP_SCALE_FACTOR);
+      asm volatile("s_waitcnt lgkmcnt(6)");
       mma_ABt<0, 1, 2>(P_ij, Q_i, K_j, P_ij);
       load<3, 2>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
       load<3, 3>(K_j, subtile_inplace<WARP_SIZE_KV, D>(K_j_smem, {warpid, 0}), K_j_addr);
@@ -3310,7 +3320,7 @@ __global__ __attribute__((amdgpu_num_vgpr(29))) void attend_bwd_combined_ker(con
       // ds_read_b128 a[112:115]
       // ds_read_b128 a[116:119]
       mma_AtB<0, 0, 5>(dQ_i_T, K_j_col, dP_ij_bf16_col_T, dQ_i_T);
-      asm volatile("s_waitcnt lgkmcnt(4)");
+      asm volatile("s_waitcnt lgkmcnt(0)");
       __builtin_amdgcn_s_barrier();
       mma_AtB<0, 0, 6>(dQ_i_T, K_j_col, dP_ij_bf16_col_T, dQ_i_T);
       // ds_read_b128 a[120:123]
